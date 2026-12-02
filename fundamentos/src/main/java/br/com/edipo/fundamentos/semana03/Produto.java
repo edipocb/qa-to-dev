@@ -28,5 +28,4 @@ public class Produto {
     public double valorEmEstoque() {
         return preco * estoque;
     }
-
 }
