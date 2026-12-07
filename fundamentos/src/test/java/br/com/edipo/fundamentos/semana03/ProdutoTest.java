@@ -50,4 +50,39 @@ class ProdutoTest {
         assertFalse(removeu);
         assertEquals(10, produto.estoque);
     }
+
+    @Test
+    void deveCalcularValorEmEstoque() {
+        Produto produto = new Produto();
+        produto.preco = 50.0;
+        produto.estoque = 3;
+
+        double valor = produto.valorEmEstoque();
+
+        assertEquals(150, valor, 0.001);
+    }
+
+    @Test
+    void produtosDevemSerIndependentes() {
+        Produto produtoA = new Produto();
+        Produto produtoB = new Produto();
+
+        produtoA.estoque = 10;
+        produtoB.estoque = 10;
+
+        produtoA.adicionarEstoque(3);
+
+        assertEquals(13, produtoA.estoque);
+        assertEquals(10, produtoB.estoque);
+    }
+
+    @Disabled("Bug conhecido: preço negativo aceito. Corrigir na SCRUM-26")
+    @Test
+    void naoDeveAceitarPrecoNegativo() {
+        Produto produto = new Produto();
+
+        produto.preco = -10;
+
+        assertFalse(produto.preco < 0);
+    }
 }
