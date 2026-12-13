@@ -9,9 +9,8 @@ class ProdutoTest {
 
     @Test
     void deveAdicionarEstoque() {
-        // Given: um produto com estoque 10
-        Produto produto = new Produto();
-        produto.estoque = 10;
+        // Given: um produto com estoque 10        
+        Produto produto = new Produto("Qualquer", 150.0, 10);
 
         produto.adicionarEstoque(5);
 
@@ -20,8 +19,7 @@ class ProdutoTest {
 
     @Test
     void deveRemoverQuandoHaEstoqueSuficiente() {
-        Produto produto = new Produto();
-        produto.estoque = 10;
+        Produto produto = new Produto("Teste", 150.0, 10);
 
         boolean removeu = produto.removerEstoque(3);
 
@@ -31,8 +29,7 @@ class ProdutoTest {
 
     @Test
     void deveRemoverTodoOEstoqueNoValorLimite() {
-        Produto produto = new Produto();
-        produto.estoque = 10;
+        Produto produto = new Produto("Teste", 150.0, 10);
 
         boolean removeu = produto.removerEstoque(10);
 
@@ -42,8 +39,7 @@ class ProdutoTest {
 
     @Test
     void naoDeveRemoverMaisQueOEstoque() {
-        Produto produto = new Produto();
-        produto.estoque = 10;
+        Produto produto = new Produto("Teste", 150.0, 10);
 
         boolean removeu = produto.removerEstoque(11);
 
@@ -53,9 +49,7 @@ class ProdutoTest {
 
     @Test
     void deveCalcularValorEmEstoque() {
-        Produto produto = new Produto();
-        produto.preco = 50.0;
-        produto.estoque = 3;
+        Produto produto = new Produto("Teste", 50.0, 3);
 
         double valor = produto.valorEmEstoque();
 
@@ -64,11 +58,8 @@ class ProdutoTest {
 
     @Test
     void produtosDevemSerIndependentes() {
-        Produto produtoA = new Produto();
-        Produto produtoB = new Produto();
-
-        produtoA.estoque = 10;
-        produtoB.estoque = 10;
+        Produto produtoA = new Produto("Teste", 150.0, 10);
+        Produto produtoB = new Produto("Teste", 150.0, 10);
 
         produtoA.adicionarEstoque(3);
 
@@ -79,9 +70,7 @@ class ProdutoTest {
     @Disabled("Bug conhecido: preço negativo aceito. Corrigir na SCRUM-26")
     @Test
     void naoDeveAceitarPrecoNegativo() {
-        Produto produto = new Produto();
-
-        produto.preco = -10;
+        Produto produto = new Produto("Teste", -10.0, 10);
 
         assertFalse(produto.preco < 0);
     }

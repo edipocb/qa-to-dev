@@ -3,15 +3,10 @@ package br.com.edipo.fundamentos.semana03;
 public class Loja {
 
     public static void main(String[] args) {
-        Produto tenis = new Produto();
-        tenis.nome = "Mega";
-        tenis.preco = 300.0;
-        tenis.estoque = 50;
 
-        Produto camiseta = new Produto();
-        camiseta.nome = "QIX";
-        camiseta.preco = 150.0;
-        camiseta.estoque = 0;
+        Produto tenis = new Produto("Mega", 300.0, 50);
+
+        Produto camiseta = new Produto("QIX", 150.0, 0);
 
         System.out.println("===Antes===");
         tenis.exibirDetalhes();
