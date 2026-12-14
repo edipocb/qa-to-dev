@@ -67,11 +67,31 @@ class ProdutoTest {
         assertEquals(10, produtoB.estoque);
     }
 
+    @Test
+    void construtorSemEstoqueDeveComecarComZero() {
+        //Given / When
+        Produto produto = new Produto("Teste", 150.0);        
+        // Then
+        assertEquals(0, produto.estoque);
+        assertEquals("Teste", produto.nome);
+        assertEquals(150.00, produto.preco, 0.001);
+    }
+
     @Disabled("Bug conhecido: preço negativo aceito. Corrigir na SCRUM-26")
     @Test
     void naoDeveAceitarPrecoNegativo() {
         Produto produto = new Produto("Teste", -10.0, 10);
 
         assertFalse(produto.preco < 0);
+    }
+
+    @Test
+    void construtorCompletoDevePreencherAtributos() {
+        //Given / When
+        Produto produto = new Produto("Meia", 160.0, 35);        
+        // Then
+        assertEquals(35, produto.estoque);
+        assertEquals("Meia", produto.nome);
+        assertEquals(160.0, produto.preco, 0.001);
     }
 }

@@ -13,6 +13,10 @@ public class Produto {
         this.estoque = estoque;
     }
 
+    public Produto(String nome, double preco) {
+        this(nome, preco, 0);
+    }
+
     public void exibirDetalhes() {
         System.out.println("Nome: " + nome);
         System.out.println("Preço: " + preco);
